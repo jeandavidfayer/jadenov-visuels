@@ -1,0 +1,38 @@
+{
+  "slug": "pack-assmat-2027-salaire-janvier",
+  "hook": "Ton salaire de janvier,\nsans calculette.",
+  "table": {
+    "title": "Tu notes l'arrivée\net le départ.",
+    "columns": [["Date", 170], ["Statut", 230], ["Arrivée", 175], ["Départ", 175], ["Heures", 150]],
+    "input_cols": [1, 2, 3],
+    "result_cols": [4],
+    "rows": [["Lun 4", "Présent", "07:30", "18:00", "10,5"], ["Mar 5", "Présent", "07:30", "18:00", "10,5"], ["Mer 6", "Présent", "07:30", "18:00", "10,5"], ["Jeu 7", "Présent", "07:30", "18:00", "10,5"]],
+    "more_title": "Tout janvier :\n16 jours.",
+    "more_rows": [["Lun 11", "Présent", "07:30", "18:00", "10,5"], ["Mar 12", "Présent", "07:30", "18:00", "10,5"], ["Mer 13", "Présent", "07:30", "18:00", "10,5"], ["Jeu 14", "Présent", "07:30", "18:00", "10,5"], ["Lun 18", "Présent", "07:30", "18:00", "10,5"], ["Mar 19", "Présent", "07:30", "18:00", "10,5"], ["Mer 20", "Présent", "07:30", "18:00", "10,5"], ["Jeu 21", "Présent", "07:30", "18:00", "10,5"], ["Lun 25", "Présent", "07:30", "18:00", "10,5"], ["Mar 26", "Présent", "07:30", "18:00", "10,5"], ["Mer 27", "Présent", "07:30", "18:00", "10,5"], ["Jeu 28", "Présent", "07:30", "18:00", "10,5"]]
+  },
+  "res1": {
+    "title": "Le fichier calcule\nle reste.",
+    "cards": [
+      {"label": "Heures complémentaires", "sub": "2 h par semaine au-delà du contrat", "value": 8, "unit": " h", "decimals": 0},
+      {"label": "Montant des h. compl.", "value": 33.60, "unit": " €"},
+      {"label": "Indemnités d'entretien", "value": 73.12, "unit": " €"},
+      {"label": "Salaire brut du mois", "value": 761.60, "unit": " €", "big": true}
+    ],
+    "note": "Exemple fictif : 4,20 € brut/h, 40 h/semaine."
+  },
+  "res2": {
+    "title": "Et les chiffres\npour Pajemploi.",
+    "cards": [
+      {"label": "Heures normales", "value": 173, "decimals": 0},
+      {"label": "Jours d'activité", "value": 18, "decimals": 0},
+      {"label": "Heures complémentaires", "value": 8, "decimals": 0},
+      {"label": "Salaire net estimé", "value": 594.81, "unit": " €", "big": true}
+    ],
+    "note": "Net estimé, à vérifier sur Pajemploi."
+  },
+  "end": {
+    "title_lines": ["Pack assistante", "maternelle 2027"],
+    "bullets": ["Excel et Google Sheets", "+ version PDF à imprimer", "Mode d'emploi intégré"],
+    "cta": "Lien Etsy en bio"
+  }
+}
