@@ -172,7 +172,7 @@ def main(cfg_path, out, ffmpeg="ffmpeg"):
     for i, (sc, dur, hold) in enumerate(scenes):
         n = int(round(dur * FPS)); f = os.path.join(work, f"_sc{i}.mp4"); tmp = f + ".tmp.mp4"
         p = subprocess.Popen([ffmpeg, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                              "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                              "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-g", "30", "-keyint_min", "30",
                               "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
         for k in range(n):
             p.stdin.write(frame(cfg, sc, min(1, (k / (n - 1)) / hold)).tobytes())
@@ -184,7 +184,7 @@ def main(cfg_path, out, ffmpeg="ffmpeg"):
     music(wav, total)
     tmp = out + ".tmp.mp4"
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmp], check=True)
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", tmp], check=True)
     os.replace(tmp, out)
     for f in files + [lst, silent, wav]: os.remove(f)
     print("OK", out, round(total, 1), "s")
