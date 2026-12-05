@@ -1,0 +1,5 @@
+# Personnages Jadenov (images de référence dans ce dossier)
+
+- **Jean-David (avatar officiel, narrateur)** : jd-reference.jpg. Homme d'environ 35 ans, coupe courte dégradée brun foncé, barbe brune fournie et soignée, grand sourire, col roulé bleu marine. Style 3D film d'animation chaleureux, bureau à domicile, murs bleu marine, bois clair, lumière naturelle. Utilisable dans toutes les vidéos et visuels, y compris la série du vendredi (sans nom ni métier affichés dans cette série).
+- **Nina (assistante maternelle fictive)** : nina-reference.jpg. Femme d'une trentaine d'années, cheveux châtains en chignon lâche avec quelques mèches, pull en maille moutarde, petites boucles d'oreilles, grand sourire. Même style 3D que l'avatar. Salon adapté aux tout-petits, jouets en bois, planning papier. Enfants uniquement de dos et flous. À utiliser pour toute communication assistantes maternelles.
+- Règle : toujours partir de l'image de référence (OPENAI_CREATE_IMAGE_EDIT, gpt-image-2, quality medium) et reprendre la description mot pour mot ; aucun texte dans l'image.
