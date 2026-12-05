@@ -21,13 +21,45 @@ def tag(d, txt, y):
     d.rounded_rectangle([(W - w) / 2 - 30, y, (W + w) / 2 + 30, y + 60], radius=30, fill=DEEP)
     center(d, txt, y + 12, f, SKY)
 
+WA = (37, 211, 102); WA_DARK = (7, 94, 84); WA_BG = (236, 229, 221); WA_OUT = (220, 248, 198)
+
+def check(d, x, y, s, col):
+    d.line([(x, y + s * 0.5), (x + s * 0.38, y + s * 0.85), (x + s, y)], fill=col, width=max(4, int(s / 6)))
+
+def bubble(d, txt, y, out, t, sub=None, tick=False):
+    if t <= 0: return y
+    a = ease(min(1, t / 0.5)); f = font("Medium", 44); fs = font("Light", 30)
+    w = max(d.textlength(txt, font=f), d.textlength(sub, font=fs) if sub else 0) + 60 + (50 if tick else 0)
+    h = 96 + (44 if sub else 0)
+    px0, px1 = 200, W - 200
+    x = px1 - 30 - w if out else px0 + 30
+    dy = int(30 * (1 - a))
+    d.rounded_rectangle([x, y + dy, x + w, y + h + dy], radius=22, fill=WA_OUT if out else WHITE)
+    tx = x + 30
+    if tick: check(d, tx, y + dy + 30, 34, WA_DARK); tx += 54
+    d.text((tx, y + dy + 22), txt, font=f, fill=(30, 34, 45))
+    if sub: d.text((x + 30, y + dy + 80), sub, font=fs, fill=(110, 118, 128))
+    return y + h + 34
+
+def phone(d, c, t, y0=760):
+    px0, px1, py1 = 200, W - 200, y0 + 820
+    d.rounded_rectangle([px0 - 14, y0 - 14, px1 + 14, py1 + 14], radius=70, fill=(4, 14, 36))
+    d.rounded_rectangle([px0, y0, px1, py1], radius=58, fill=WA_BG)
+    d.rounded_rectangle([px0, y0, px1, y0 + 130], radius=58, fill=WA_DARK); d.rectangle([px0, y0 + 70, px1, y0 + 130], fill=WA_DARK)
+    d.ellipse([px0 + 40, y0 + 40, px0 + 100, y0 + 100], fill=SKY)
+    d.text((px0 + 125, y0 + 48), c.get("phone_title", "Mon assistant"), font=font("SemiBold", 36), fill=WHITE)
+    y = y0 + 190
+    for i, m in enumerate(c["chat"]):
+        y = bubble(d, m["text"], y, m.get("out", False), (t - m["at"]) / 0.25, m.get("sub"), m.get("tick", False))
+
 def hook(d, c, t):
-    tag(d, c["badge"], 300)
-    a = ease(t / 0.5)
-    y = 560 + int(80 * (1 - a))
-    lines_center(d, c["hook_lines"], y, 86)
-    if c.get("hook_sub") and t > 0.35:
-        lines_center(d, [c["hook_sub"]], 1060, 40, "Light", LIGHT)
+    tag(d, c["badge"], 140)
+    a = ease(t / 0.35)
+    f = fit(d, c["hook_lines"][0], 920, 92, "Bold", 50); center(d, c["hook_lines"][0], 260 + int(60 * (1 - a)), f, WHITE)
+    if len(c["hook_lines"]) > 1:
+        f2 = fit(d, c["hook_lines"][1], 920, 92, "Bold", 50); center(d, c["hook_lines"][1], 380 + int(60 * (1 - a)), f2, SKY)
+    if c.get("hook_sub"): lines_center(d, [c["hook_sub"]], 530, 38, "Light", LIGHT)
+    phone(d, c, t, 660)
 
 def node(d, x, y, w, h, title, sub, icon, state):
     # state 0 = éteint, 0..1 = allumage, 1 = allumé
@@ -115,21 +147,25 @@ def end(d, c, t):
     if c.get("end_sub"): lines_center(d, [c["end_sub"]], 1010, 40, "Light", LIGHT)
 
 SCENES = {"hook": hook, "schema": schema, "result": result, "cta": cta, "end": end}
-DUR = [("hook", 2.4, 1.0), ("schema", 10.0, 0.9), ("result", 6.0, 0.85), ("cta", 2.8, 1.0), ("end", 2.2, 1.0)]
+DUR = [("hook", 3.2, 1.0), ("schema", 9.2, 0.88), ("result", 6.0, 0.85), ("cta", 2.8, 1.0), ("end", 2.2, 1.0)]
 
-def frame(c, sc, t):
-    im = Image.new("RGB", (W, H), NAVY); d = ImageDraw.Draw(im); SCENES[sc](d, c, t); return im
+def frame(c, sc, t, g=None):
+    im = Image.new("RGB", (W, H), NAVY); d = ImageDraw.Draw(im); SCENES[sc](d, c, t)
+    if g is not None:
+        d.rectangle([0, 0, W, 10], fill=DEEP); d.rectangle([0, 0, int(W * g), 10], fill=SKY)
+    return im
 
 def render(cfg_path, out, ffmpeg="ffmpeg", silent_out=None):
     c = json.load(open(cfg_path, encoding="utf-8"))
     work = os.path.dirname(os.path.abspath(out)); files = []
+    TOT = sum(x[1] for x in DUR); acc = 0.0
     for i, (sc, dur, hold) in enumerate(DUR):
         n = int(round(dur * FPS)); f = os.path.join(work, f"_s{i}.mp4")
         p = subprocess.Popen([ffmpeg, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                               "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-g", "30", "-keyint_min", "30", "-pix_fmt", "yuv420p", f],
                              stdin=subprocess.PIPE)
-        for k in range(n): p.stdin.write(frame(c, sc, min(1, (k / (n - 1)) / hold)).tobytes())
-        p.stdin.close(); p.wait(); assert p.returncode == 0; files.append(f)
+        for k in range(n): p.stdin.write(frame(c, sc, min(1, (k / (n - 1)) / hold), (acc + k / FPS) / TOT).tobytes())
+        p.stdin.close(); p.wait(); assert p.returncode == 0; files.append(f); acc += dur
     total = sum(s[1] for s in DUR)
     lst = os.path.join(work, "_l.txt"); open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
     sil = silent_out or os.path.join(work, "_silent.mp4"); wav = os.path.join(work, "_m.wav")
