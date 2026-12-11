@@ -1,0 +1,78 @@
+{
+ "avatar": "../../outils/personnages/jd-reference.jpg",
+ "avatar_focus": 0.28,
+ "badge": "J'automatise ma boutique Etsy · semaine 2",
+ "hook_lines": [
+  "Semaine 2 : l'IA a réécrit",
+  "2 annonces à ma place"
+ ],
+ "hook_sub": "Mardi, 6 h 30. Je dormais.",
+ "schema_title": "Mon SEO Etsy en pilote auto",
+ "nodes": [
+  {
+   "icon": "1",
+   "title": "Chaque mardi à l'aube",
+   "sub": "Tâche planifiée, sans moi"
+  },
+  {
+   "icon": "2",
+   "title": "Lire les annonces Etsy",
+   "sub": "Vues, favoris, dernière mise à jour"
+  },
+  {
+   "icon": "3",
+   "title": "Choisir 2 annonces",
+   "sub": "Les moins vues, jamais l'annonce phare"
+  },
+  {
+   "icon": "4",
+   "title": "Réécrire titre et tags",
+   "sub": "L'IA garde l'ancienne version de côté"
+  },
+  {
+   "icon": "5",
+   "title": "Contrôle des vues",
+   "sub": "Baisse de plus de 30 % : retour arrière"
+  }
+ ],
+ "schema_note": "Moi : je lis un mail le mardi matin.",
+ "result": {
+  "title": "Cette semaine",
+  "value": 2,
+  "label_lines": [
+   "annonces réécrites",
+   "sans que j'y touche"
+  ],
+  "secondary": [
+   {
+    "label": "Réécrites depuis le 1er décembre",
+    "value": "4"
+   },
+   {
+    "label": "Tâches n8n réussies, lundi à vendredi matin",
+    "value": "255"
+   }
+  ],
+  "curve": [
+   [
+    "Sem. 1",
+    2
+   ],
+   [
+    "Sem. 2",
+    4
+   ]
+  ],
+  "note": "Effet sur les vues : verdict dans 4 à 8 semaines."
+ },
+ "cta_lines": [
+  "Tu veux ce modèle ?"
+ ],
+ "cta_word": "WORKFLOW",
+ "cta_sub": "Commente le mot, je te réponds.",
+ "end_lines": [
+  "Semaine 3",
+  "vendredi"
+ ],
+ "end_sub": "Petits chiffres, vrais chiffres."
+}
