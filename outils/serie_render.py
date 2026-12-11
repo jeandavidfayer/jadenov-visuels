@@ -1,10 +1,13 @@
 """Série anonyme « J'automatise ma boutique Etsy, semaine N » : config JSON -> MP4 1080x1920.
 Scènes : accroche, schéma animé de nœuds (style n8n), chiffre clé / courbe, appel « WORKFLOW », fin.
+Présentateur (v3, 11/12/2026) : avatar dessiné (clé "avatar" du JSON, chemin relatif au JSON ou absolu) en grand sur
+l'accroche (moitié haute, léger zoom), en vignette ronde 240 px en bas à gauche sur le schéma et le chiffre, en grand sur la fin.
+Sans "avatar" : ancien rendu (téléphone WhatsApp si "chat" est fourni).
 Aucun nom de boutique, de produit ou de niche : tout vient du JSON.
 Usage : python serie_render.py config.json sortie.mp4 [dossier_polices] [ffmpeg] [--frames dossier]
 """
 import sys, json, os, subprocess
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 import reel_render as R
 from reel_render import W, H, FPS, NAVY, DEEP, BLUE, SKY, LIGHT, PALE, WHITE, GREY, font, ease, fit, music
 
@@ -20,6 +23,54 @@ def tag(d, txt, y):
     f = font("Medium", 30); w = d.textlength(txt, font=f)
     d.rounded_rectangle([(W - w) / 2 - 30, y, (W + w) / 2 + 30, y + 60], radius=30, fill=DEEP)
     center(d, txt, y + 12, f, SKY)
+
+AV = {"img": None}
+
+def load_avatar(c, cfg_path):
+    a = c.get("avatar")
+    if not a: return
+    if not os.path.isabs(a): a = os.path.join(os.path.dirname(os.path.abspath(cfg_path)), a)
+    AV["img"] = Image.open(a).convert("RGB")
+    AV["focus"] = c.get("avatar_focus", 0.30)  # hauteur relative du visage dans l'image
+
+def crop_cover(img, w, h, zoom=1.0, fy=0.3):
+    s = max(w / img.width, h / img.height) * zoom
+    im = img.resize((int(img.width * s + 0.5), int(img.height * s + 0.5)), Image.LANCZOS)
+    x = (im.width - w) // 2
+    y = int(min(max(0, im.height * fy - h * 0.42), im.height - h))
+    return im.crop((x, y, x + w, y + h))
+
+def avatar_top(im, t, h=980):
+    a = AV["img"]
+    if a is None: return
+    pic = crop_cover(a, W, h, 1.0 + 0.06 * ease(t), AV["focus"])
+    im.paste(pic, (0, 0))
+    fade = Image.new("L", (W, h), 0); fd = ImageDraw.Draw(fade)
+    for i in range(260): fd.line([(0, h - 260 + i), (W, h - 260 + i)], fill=int(255 * (i / 259) ** 1.4))
+    im.paste(Image.new("RGB", (W, h), NAVY), (0, 0), fade)
+
+def avatar_card(im, t, box=(250, 130, 830, 860)):
+    a = AV["img"]
+    if a is None: return
+    x0, y0, x1, y1 = box; w, h = x1 - x0, y1 - y0
+    pic = crop_cover(a, w, h, 1.0 + 0.04 * ease(t), AV["focus"])
+    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], radius=60, fill=255)
+    d = ImageDraw.Draw(im); d.rounded_rectangle([x0 - 8, y0 - 8, x1 + 8, y1 + 8], radius=66, fill=SKY)
+    im.paste(pic, (x0, y0), m)
+
+def avatar_round(im, x=40, y=1630, s=240):
+    a = AV["img"]
+    if a is None: return
+    pic = crop_cover(a, s, s, 1.35, AV["focus"])
+    m = Image.new("L", (s, s), 0); ImageDraw.Draw(m).ellipse([0, 0, s - 1, s - 1], fill=255)
+    d = ImageDraw.Draw(im); d.ellipse([x - 8, y - 8, x + s + 8, y + s + 8], fill=SKY)
+    im.paste(pic, (x, y), m)
+
+def note_side(d, txt, y, size):
+    # note placée à droite de la vignette ronde quand l'avatar est présent
+    if AV["img"] is None: return lines_center(d, [txt], y, size, "Light", LIGHT)
+    x0, x1 = 320, W - 50; f = fit(d, txt, x1 - x0, size, "Light", 22)
+    d.text((x0 + (x1 - x0 - d.textlength(txt, font=f)) / 2, y), txt, font=f, fill=LIGHT)
 
 WA = (37, 211, 102); WA_DARK = (7, 94, 84); WA_BG = (236, 229, 221); WA_OUT = (220, 248, 198)
 
@@ -53,6 +104,14 @@ def phone(d, c, t, y0=760):
         y = bubble(d, m["text"], y, m.get("out", False), (t - m["at"]) / 0.25, m.get("sub"), m.get("tick", False))
 
 def hook(d, c, t):
+    if AV["img"] is not None and not c.get("chat"):
+        tag(d, c["badge"], 990)
+        a = ease(t / 0.35)
+        f = fit(d, c["hook_lines"][0], 960, 88, "Bold", 50); center(d, c["hook_lines"][0], 1090 + int(50 * (1 - a)), f, WHITE)
+        if len(c["hook_lines"]) > 1:
+            f2 = fit(d, c["hook_lines"][1], 960, 88, "Bold", 50); center(d, c["hook_lines"][1], 1200 + int(50 * (1 - a)), f2, SKY)
+        if c.get("hook_sub") and t > 0.3: lines_center(d, [c["hook_sub"]], 1360, 40, "Light", LIGHT)
+        return
     tag(d, c["badge"], 140)
     a = ease(t / 0.35)
     f = fit(d, c["hook_lines"][0], 920, 92, "Bold", 50); center(d, c["hook_lines"][0], 260 + int(60 * (1 - a)), f, WHITE)
@@ -98,7 +157,7 @@ def schema(d, c, t):
             p = (t - i * seg - seg * 0.45) / (seg * 0.55)
             arrow(d, W / 2, y + nh + 6, y + nh + gap - 14, max(0, p))
     if c.get("schema_note"):
-        lines_center(d, [c["schema_note"]], 1700, 32, "Light", LIGHT)
+        note_side(d, c["schema_note"], 1720, 32)
 
 def result(d, c, t):
     rs = c["result"]
@@ -116,7 +175,7 @@ def result(d, c, t):
         y += 140
     curve = rs.get("curve") or []
     if len(curve) >= 2:
-        cx0, cy0, cw, ch = 150, y + 30, W - 300, 260
+        cx0 = 340 if AV["img"] is not None else 150; cy0, cw, ch = y + 30, W - cx0 - 150, 260
         mx = max(p[1] for p in curve) or 1; k = len(curve)
         pts = [(cx0 + i * cw / (k - 1), cy0 + ch - p[1] / mx * ch) for i, p in enumerate(curve)]
         upto = ease(t / 0.8) * (k - 1)
@@ -129,9 +188,18 @@ def result(d, c, t):
                 d.ellipse([px - 12, py - 12, px + 12, py + 12], fill=WHITE)
                 lb = curve[i][0]; fl = font("Light", 26); d.text((px - d.textlength(lb, font=fl) / 2, cy0 + ch + 20), lb, font=fl, fill=LIGHT)
     if rs.get("note"):
-        lines_center(d, [rs["note"]], 1760, 28, "Light", LIGHT)
+        note_side(d, rs["note"], 1740, 30)
 
 def cta(d, c, t):
+    if AV["img"] is not None:
+        y = lines_center(d, c["cta_lines"], 930, 66)
+        if t > 0.15:
+            word = c.get("cta_word", "WORKFLOW"); f = font("Bold", 92); w = d.textlength(word, font=f)
+            s = 0.9 + 0.1 * ease((t - 0.15) / 0.3); bw, bh = (w + 140) * s, 170 * s
+            d.rounded_rectangle([(W - bw) / 2, y + 20, (W + bw) / 2, y + 20 + bh], radius=int(bh / 2), fill=BLUE)
+            center(d, word, y + 20 + (bh - 125) / 2, f, WHITE)
+        if c.get("cta_sub"): lines_center(d, [c["cta_sub"]], y + 230, 38, "Light", LIGHT)
+        return
     lines_center(d, c["cta_lines"], 640, 66)
     if t > 0.15:
         word = c.get("cta_word", "WORKFLOW"); f = font("Bold", 92); w = d.textlength(word, font=f)
@@ -142,6 +210,11 @@ def cta(d, c, t):
     if c.get("cta_sub"): lines_center(d, [c["cta_sub"]], 1150, 38, "Light", LIGHT)
 
 def end(d, c, t):
+    if AV["img"] is not None:
+        y = lines_center(d, c["end_lines"], 950, 78)
+        d.rectangle([W / 2 - 60, y + 10, W / 2 + 60, y + 18], fill=BLUE)
+        if c.get("end_sub"): lines_center(d, [c["end_sub"]], y + 50, 40, "Light", LIGHT)
+        return
     lines_center(d, c["end_lines"], 760, 78)
     d.rectangle([W / 2 - 60, 960, W / 2 + 60, 968], fill=BLUE)
     if c.get("end_sub"): lines_center(d, [c["end_sub"]], 1010, 40, "Light", LIGHT)
@@ -150,13 +223,18 @@ SCENES = {"hook": hook, "schema": schema, "result": result, "cta": cta, "end": e
 DUR = [("hook", 3.2, 1.0), ("schema", 9.2, 0.88), ("result", 6.0, 0.85), ("cta", 2.8, 1.0), ("end", 2.2, 1.0)]
 
 def frame(c, sc, t, g=None):
-    im = Image.new("RGB", (W, H), NAVY); d = ImageDraw.Draw(im); SCENES[sc](d, c, t)
+    im = Image.new("RGB", (W, H), NAVY)
+    if AV["img"] is not None:
+        if sc == "hook" and not c.get("chat"): avatar_top(im, t)
+        elif sc in ("cta", "end"): avatar_card(im, t if sc == "cta" else 1)
+    d = ImageDraw.Draw(im); SCENES[sc](d, c, t)
+    if AV["img"] is not None and sc in ("schema", "result"): avatar_round(im); d = ImageDraw.Draw(im)
     if g is not None:
         d.rectangle([0, 0, W, 10], fill=DEEP); d.rectangle([0, 0, int(W * g), 10], fill=SKY)
     return im
 
 def render(cfg_path, out, ffmpeg="ffmpeg", silent_out=None):
-    c = json.load(open(cfg_path, encoding="utf-8"))
+    c = json.load(open(cfg_path, encoding="utf-8")); load_avatar(c, cfg_path)
     work = os.path.dirname(os.path.abspath(out)); files = []
     TOT = sum(x[1] for x in DUR); acc = 0.0
     for i, (sc, dur, hold) in enumerate(DUR):
@@ -177,6 +255,12 @@ def render(cfg_path, out, ffmpeg="ffmpeg", silent_out=None):
     if not silent_out: os.remove(sil)
     print("OK", out, total, "s")
 
+def preview(cfg_path, out_png, sc, t):
+    c = json.load(open(cfg_path, encoding="utf-8")); load_avatar(c, cfg_path)
+    frame(c, sc, t, 0.5).save(out_png)
+
 if __name__ == "__main__":
     if len(sys.argv) > 3 and sys.argv[3]: R.FONTDIR = sys.argv[3]
+    if "--preview" in sys.argv:
+        i = sys.argv.index("--preview"); preview(sys.argv[1], sys.argv[2], sys.argv[i + 1], float(sys.argv[i + 2])); sys.exit()
     render(sys.argv[1], sys.argv[2], sys.argv[4] if len(sys.argv) > 4 else "ffmpeg", sys.argv[5] if len(sys.argv) > 5 else None)
