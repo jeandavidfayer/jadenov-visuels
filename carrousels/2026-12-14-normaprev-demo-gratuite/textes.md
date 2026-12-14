@@ -37,3 +37,5 @@ Votre Document Unique a-t-il suivi les derniers changements de votre entreprise 
 ## Sources lues le 14/12/2026
 - https://jadenov.com/outils/normaprev/ (démo gratuite, document complet 69 € paiement unique, plan d'actions, export Word et impression PDF, R. 4121-2)
 - https://normaprev.vercel.app/ (14 métiers, validation SIRET, cotation F × G, Starter : aperçu de 3 risques avec filigrane, Essentiel 149 €/an)
+
+Soumis à n8n le 14/12 : LinkedIn #74, Instagram #75 (lié)
