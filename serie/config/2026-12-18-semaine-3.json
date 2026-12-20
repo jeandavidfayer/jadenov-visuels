@@ -1,0 +1,82 @@
+{
+ "avatar": "../../outils/personnages/jd-reference.jpg",
+ "avatar_focus": 0.28,
+ "badge": "J'automatise ma boutique Etsy · semaine 3",
+ "hook_lines": [
+  "Semaine 3 : 3 vidéos",
+  "montées à ma place"
+ ],
+ "hook_sub": "Script, montage, mise en ligne. Sans moi.",
+ "schema_title": "Mes vidéos en pilote auto",
+ "nodes": [
+  {
+   "icon": "1",
+   "title": "Lundi et jeudi, midi",
+   "sub": "Tâche planifiée, sans moi"
+  },
+  {
+   "icon": "2",
+   "title": "Écrire le script",
+   "sub": "L'IA part de vrais calculs"
+  },
+  {
+   "icon": "3",
+   "title": "Monter la vidéo",
+   "sub": "Images, texte, musique, format 9:16"
+  },
+  {
+   "icon": "4",
+   "title": "Publier sur YouTube",
+   "sub": "Short public, description prête"
+  },
+  {
+   "icon": "5",
+   "title": "Brouillon TikTok",
+   "sub": "Je relis et je publie en 1 min"
+  }
+ ],
+ "schema_note": "Moi : je lis un mail et je valide.",
+ "result": {
+  "title": "Cette semaine",
+  "value": 3,
+  "label_lines": [
+   "vidéos fabriquées",
+   "et publiées sans moi"
+  ],
+  "secondary": [
+   {
+    "label": "Vidéos auto depuis le 30 novembre",
+    "value": "9"
+   },
+   {
+    "label": "Tâches n8n réussies, lundi à dimanche",
+    "value": "470"
+   }
+  ],
+  "curve": [
+   [
+    "Sem. 1",
+    3
+   ],
+   [
+    "Sem. 2",
+    3
+   ],
+   [
+    "Sem. 3",
+    3
+   ]
+  ],
+  "note": "Régulier plutôt que viral. On continue."
+ },
+ "cta_lines": [
+  "Tu veux ce modèle ?"
+ ],
+ "cta_word": "WORKFLOW",
+ "cta_sub": "Commente le mot, je te réponds.",
+ "end_lines": [
+  "Semaine 4",
+  "vendredi"
+ ],
+ "end_sub": "Petits chiffres, vrais chiffres."
+}
