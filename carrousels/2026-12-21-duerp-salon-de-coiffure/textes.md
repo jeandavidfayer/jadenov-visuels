@@ -42,3 +42,5 @@ Lequel de ces 4 risques vous parle le plus ?
 - https://www.inrs.fr/metiers/commerce-service/coiffure.html (4 risques et leurs causes)
 - https://jadenov.com/outils/normaprev/ (démo gratuite, document complet 69 € paiement unique)
 - https://normaprev.vercel.app/ (métier salon de coiffure, cotation F × G, aperçu de 3 risques)
+
+Soumis à n8n le 21/12 : LinkedIn #89, Instagram #90 (lié)
