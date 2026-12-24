@@ -1,0 +1,165 @@
+{
+ "slug": "cesu-vacances-noel-motion",
+ "avatars": [
+  {
+   "img": "jd.jpg",
+   "face": [
+    300,
+    190,
+    770,
+    660
+   ],
+   "scenes": [
+    "hook"
+   ],
+   "until": 2.5
+  },
+  {
+   "img": "jd.jpg",
+   "face": [
+    300,
+    190,
+    770,
+    660
+   ],
+   "scenes": [
+    "end"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 2.6,
+   "lines": [
+    "Vous partez à Noël.",
+    "Elle, payée ou pas ?"
+   ],
+   "highlight": [
+    "Noël"
+   ]
+  },
+  {
+   "type": "days",
+   "dur": 3.0,
+   "title": "Absence du 21/12 au 3/01",
+   "days": [
+    {
+     "label": "21",
+     "kind": "work"
+    },
+    {
+     "label": "22",
+     "kind": "work"
+    },
+    {
+     "label": "23",
+     "kind": "work"
+    },
+    {
+     "label": "24",
+     "kind": "work"
+    },
+    {
+     "label": "25",
+     "kind": "holiday"
+    },
+    {
+     "label": "26",
+     "kind": "work"
+    },
+    {
+     "label": "27",
+     "kind": "off"
+    },
+    {
+     "label": "28",
+     "kind": "work"
+    },
+    {
+     "label": "29",
+     "kind": "work"
+    },
+    {
+     "label": "30",
+     "kind": "work"
+    },
+    {
+     "label": "31",
+     "kind": "work"
+    },
+    {
+     "label": "1",
+     "kind": "holiday"
+    },
+    {
+     "label": "2",
+     "kind": "work"
+    },
+    {
+     "label": "3",
+     "kind": "off"
+    }
+   ],
+   "counter": {
+    "value": 10,
+    "decimals": 0,
+    "unit": "jours",
+    "label": "ouvrables d'absence (hors dimanches et fériés)"
+   }
+  },
+  {
+   "type": "bar",
+   "dur": 2.4,
+   "title": "Ses congés acquis",
+   "value": 7.5,
+   "max": 10,
+   "unit": "jours",
+   "decimals": 1,
+   "label": "3 mois de travail × 2,5 jours"
+  },
+  {
+   "type": "compare",
+   "dur": 2.7,
+   "title": "Il manque des jours",
+   "a": {
+    "label": "Congés acquis",
+    "value": 7.5
+   },
+   "b": {
+    "label": "Votre absence",
+    "value": 10
+   },
+   "gap": {
+    "label": "jours NON couverts",
+    "value": 2.5
+   },
+   "unit": "j",
+   "decimals": 1
+  },
+  {
+   "type": "counter",
+   "dur": 2.8,
+   "title": "Vous lui devez quand même",
+   "value": 62.5,
+   "unit": "€",
+   "decimals": 2,
+   "label": "de salaire",
+   "sub": "Exemple fictif : 10 h/semaine à 15 €/h"
+  },
+  {
+   "type": "end",
+   "dur": 3.0,
+   "title_lines": [
+    "Le tableur CESU",
+    "calcule pour vous"
+   ],
+   "bullets": [
+    "Congés acquis et absences",
+    "Brut à déclarer chaque mois",
+    "Crédit d'impôt de 50 %"
+   ],
+   "cta": "Essai offert : CESU sur Insta"
+  }
+ ]
+}
