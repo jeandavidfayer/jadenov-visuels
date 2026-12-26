@@ -1,0 +1,86 @@
+{
+ "avatar": "../../outils/personnages/jd-reference.jpg",
+ "avatar_focus": 0.28,
+ "badge": "J'automatise ma boutique Etsy · semaine 4",
+ "hook_lines": [
+  "Mon WhatsApp gère",
+  "ma boutique Etsy"
+ ],
+ "hook_sub": "Chaque matin, un résumé arrive tout seul.",
+ "schema_title": "Mon brief du matin",
+ "nodes": [
+  {
+   "icon": "1",
+   "title": "7 h 45, tous les jours",
+   "sub": "Tâche planifiée, sans moi"
+  },
+  {
+   "icon": "2",
+   "title": "Lire l'agenda et les tâches",
+   "sub": "Ce qui m'attend aujourd'hui"
+  },
+  {
+   "icon": "3",
+   "title": "Lire les stats et les posts",
+   "sub": "Vues, abonnés, posts à valider"
+  },
+  {
+   "icon": "4",
+   "title": "Résumer avec l'IA",
+   "sub": "L'essentiel en quelques lignes"
+  },
+  {
+   "icon": "5",
+   "title": "Envoyer sur WhatsApp",
+   "sub": "Je lis en 1 minute, au café"
+  }
+ ],
+ "schema_note": "Le dimanche soir : la revue de la semaine.",
+ "result": {
+  "title": "Cette semaine",
+  "value": 6,
+  "label_lines": [
+   "briefs du matin",
+   "arrivés sans moi"
+  ],
+  "secondary": [
+   {
+    "label": "Messages WhatsApp envoyés par le système",
+    "value": "27"
+   },
+   {
+    "label": "Tâches n8n réussies, lundi → samedi matin",
+    "value": "373"
+   }
+  ],
+  "curve": [
+   [
+    "Sem. 1",
+    682
+   ],
+   [
+    "Sem. 2",
+    255
+   ],
+   [
+    "Sem. 3",
+    470
+   ],
+   [
+    "Sem. 4",
+    373
+   ]
+  ],
+  "note": "Courbe : tâches faites sans moi, par semaine"
+ },
+ "cta_lines": [
+  "Tu veux ce modèle ?"
+ ],
+ "cta_word": "WORKFLOW",
+ "cta_sub": "Commente le mot, je te réponds.",
+ "end_lines": [
+  "Semaine 5",
+  "vendredi"
+ ],
+ "end_sub": "Petits chiffres, vrais chiffres."
+}
