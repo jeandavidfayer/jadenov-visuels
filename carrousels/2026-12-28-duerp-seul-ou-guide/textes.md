@@ -42,3 +42,5 @@ Vous l'avez fait comment, le vôtre ?
 ## Sources lues le 28/12/2026
 - https://jadenov.com/outils/normaprev/ (démo gratuite, document complet 69 € paiement unique sans abonnement, export Word et PDF, évaluation de la responsabilité de l'employeur)
 - https://normaprev.vercel.app/ (3 étapes : activité / analyse et cotation F × G / téléchargement Word avec grille, plan d'actions et bloc signature ; démo : aperçu de 3 risques)
+
+Soumis à n8n le 28/12 : LinkedIn #100, Instagram #101 (lié)
