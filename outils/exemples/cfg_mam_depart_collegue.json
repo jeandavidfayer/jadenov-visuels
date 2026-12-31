@@ -1,0 +1,85 @@
+{
+ "slug": "mam-depart-collegue-mars",
+ "hook": "Une collègue quitte\nla MAM le 15 mars.",
+ "table": {
+  "title": "Charges de mars :\n1 150 € à partager.",
+  "columns": [
+   [
+    "Assistante",
+    300
+   ],
+   [
+    "Sortie",
+    260
+   ],
+   [
+    "Appel mars",
+    340
+   ]
+  ],
+  "input_cols": [
+   0,
+   1
+  ],
+  "result_cols": [
+   2
+  ],
+  "rows": [
+   [
+    "Léa",
+    "—",
+    "462,99 €"
+   ],
+   [
+    "Inès",
+    "—",
+    "462,99 €"
+   ],
+   [
+    "Chloé",
+    "15/03",
+    "224,02 €"
+   ]
+  ]
+ },
+ "res1": {
+  "title": "Le fichier répartit\nau jour près.",
+  "cards": [
+   {
+    "label": "Chloé",
+    "sub": "présente 15 jours sur 31",
+    "value": 224.02,
+    "unit": " €"
+   },
+   {
+    "label": "Léa",
+    "value": 462.99,
+    "unit": " €"
+   },
+   {
+    "label": "Inès",
+    "value": 462.99,
+    "unit": " €"
+   },
+   {
+    "label": "Total de mars",
+    "value": 1150,
+    "unit": " €",
+    "big": true
+   }
+  ],
+  "note": "Exemple fictif : part égale, loyer 900 €, énergie 150 €, assurance 1 200 €/an."
+ },
+ "end": {
+  "title_lines": [
+   "Partage des charges",
+   "MAM 2027"
+  ],
+  "bullets": [
+   "Départs et arrivées au jour près",
+   "Régularisation de fin d'année",
+   "Excel et Google Sheets"
+  ],
+  "cta": "Boutique Etsy : JadenovDeveloppement"
+ }
+}
