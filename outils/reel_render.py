@@ -120,7 +120,7 @@ def frame(cfg, scene, t):
         for ln in e.get("bullets", [])[:4]:
             d.text((X0, y), ln, font=fit(d, ln, 860, 42, "Light"), fill=PALE); y += 70
         if t > 0.1:
-            cta = e.get("cta", "Lien Etsy en bio"); f = font("Bold", 44)
+            cta = e.get("cta", "Lien Etsy en bio"); f = fit(d, cta, W - X0 - 40 - 120, 44, "Bold", 30)
             w = d.textlength(cta, font=f)
             d.rounded_rectangle([X0, y + 60, X0 + w + 120, y + 170], radius=55, fill=BLUE)
             d.text((X0 + 60, y + 86), cta, font=f, fill=WHITE)
