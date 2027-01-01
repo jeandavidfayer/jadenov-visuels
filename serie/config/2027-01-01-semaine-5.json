@@ -1,0 +1,90 @@
+{
+ "avatar": "../../outils/personnages/jd-reference.jpg",
+ "avatar_focus": 0.28,
+ "badge": "J'automatise ma boutique Etsy · semaine 5",
+ "hook_lines": [
+  "Semaine 5 :",
+  "6 posts publiés à ma place"
+ ],
+ "hook_sub": "Instagram et Facebook, validés d'un mot.",
+ "schema_title": "Mes posts préparés par l'IA",
+ "nodes": [
+  {
+   "icon": "1",
+   "title": "Tâche planifiée du soir",
+   "sub": "5 soirs par semaine, sans moi"
+  },
+  {
+   "icon": "2",
+   "title": "Lire mes annonces Etsy",
+   "sub": "Une annonce, le sujet du mois"
+  },
+  {
+   "icon": "3",
+   "title": "Écrire la légende avec l'IA",
+   "sub": "Texte, visuel, lien boutique"
+  },
+  {
+   "icon": "4",
+   "title": "Envoyer sur WhatsApp",
+   "sub": "Je réponds « publie » ou je corrige"
+  },
+  {
+   "icon": "5",
+   "title": "Publier Instagram + Facebook",
+   "sub": "Les deux d'un seul mot"
+  }
+ ],
+ "schema_note": "Nouveau cette semaine : Facebook en même temps.",
+ "result": {
+  "title": "Cette semaine",
+  "value": 6,
+  "label_lines": [
+   "posts publiés",
+   "d'un seul mot"
+  ],
+  "secondary": [
+   {
+    "label": "Publiés aussi sur Facebook",
+    "value": "6"
+   },
+   {
+    "label": "Tâches n8n réussies, lundi → vendredi matin",
+    "value": "437"
+   }
+  ],
+  "curve": [
+   [
+    "Sem. 1",
+    4
+   ],
+   [
+    "Sem. 2",
+    2
+   ],
+   [
+    "Sem. 3",
+    11
+   ],
+   [
+    "Sem. 4",
+    7
+   ],
+   [
+    "Sem. 5",
+    6
+   ]
+  ],
+  "note": "Courbe : posts publiés par semaine"
+ },
+ "cta_lines": [
+  "Tu veux ce modèle ?"
+ ],
+ "cta_word": "WORKFLOW",
+ "cta_sub": "Commente le mot, je te réponds.",
+ "end_lines": [
+  "Semaine 6",
+  "vendredi"
+ ],
+ "end_sub": "Petits chiffres, vrais chiffres."
+}
