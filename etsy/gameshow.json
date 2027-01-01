@@ -1,7 +1,7 @@
 {
  "code": "gameshow",
  "prix": 8.25,
- "section": null,
+ "section": "Mini-logiciels PC et Mac",
  "titre": "Jeu télé à animer à la maison, quiz en équipes, soirée jeux, ordinateur et télé",
  "tags": "soirée jeux,quiz en équipes,jeu famille,jeu anniversaire,quiz interactif,jeu télé maison,animation mariage,team building,jeu classe,jeu saint valentin,jeu enseignant,jeu hors ligne,jeu à personnaliser",
  "description": "Transformez votre salon en plateau de jeu : branchez l'ordinateur à la télé, formez les équipes et lancez la partie. Le tableau s'affiche sur la télé, vous gardez les réponses sur votre écran et les scores se calculent tout seuls.\n\nORDINATEUR OBLIGATOIRE (Windows ou Mac, avec Chrome ou Edge). C'est un fichier qui s'ouvre dans votre navigateur et fonctionne hors ligne. Ce n'est pas un PowerPoint, et il ne fonctionne ni sur téléphone ni sur tablette.\n\nESSAYEZ D'ABORD\nDémo gratuite, rien à installer : https://jadenov.com/demo/gameshow/\n\n2 JEUX DANS LE MÊME FICHIER\n• Les Meilleures Réponses : trouvez les réponses les plus populaires avant trois erreurs. 48 manches prêtes, 8 thèmes (famille, cuisine, travail, maison, voyage, école, amour, fêtes)\n• La Grille de Quiz : choisissez une catégorie et une valeur, puis répondez. 180 questions, 12 catégories, 3 niveaux de difficulté\n\nVOUS GARDEZ LA MAIN\n• Une question ne vous plaît pas ? Changez-la avant la partie\n• Écrivez vos propres questions, sans limite, ou collez-en plusieurs d'un coup\n• La question reste affichée sur la télé\n• Bouton annuler, si vous cliquez trop vite\n\nAUSSI INCLUS\n• 2 à 6 équipes, avec leurs noms\n• Chrono, sons, buzzers au clavier\n• Manche finale à points doublés, finale rapide, dernière question avec mises\n• 4 ambiances de couleurs, dont une pour la Saint-Valentin\n• Feuille de réponses à imprimer pour l'animateur\n• Mode un seul écran, si vous n'avez pas de télé\n• Français et anglais\n\nCOMMENT ÇA MARCHE ?\n1. Téléchargez le .zip et ouvrez le dossier sur votre ordinateur\n2. Double-cliquez sur le fichier .html : il s'ouvre dans votre navigateur\n3. Reliez l'ordinateur à la télé (câble HDMI ou affichage sans fil)\n4. Choisissez les équipes et jouez\n\nVOUS RECEVEZ\n• Un dossier .zip avec le jeu et le mode d'emploi\n• Le mode d'emploi en PDF séparé (français et anglais)\n\nQUESTIONS FRÉQUENTES\nQ : Faut-il Internet ?\nR : Seulement pour télécharger. Ensuite, le jeu fonctionne hors ligne.\n\nQ : Combien de joueurs ?\nR : De 2 à 6 équipes, avec autant de personnes que vous voulez dans chaque équipe.\n\nQ : Peut-on jouer plusieurs fois ?\nR : Oui, sans limite. Vous choisissez d'autres manches ou ajoutez les vôtres.\n\nQ : Convient-il aux enfants ?\nR : Oui pour la grille de quiz au niveau facile. Dans l'autre jeu, vous pouvez retirer les thèmes que vous ne voulez pas.\n\nIMPORTANT\n• Les points des manches prêtes ont été écrits pour le jeu, ils ne viennent pas d'un sondage. Vous pouvez les changer.\n• Jeu original, sans lien avec une émission de télévision.\n• Pour votre foyer, votre classe ou votre événement. Revente et partage interdits.\n• Conçu par Jadenov Développement, avec l'aide d'outils d'intelligence artificielle.",
@@ -63,5 +63,14 @@
   }
  ],
  "video": "V_bigboard.mp4",
- "fichiers": []
+ "fichiers": [
+  {
+   "i": "15gahu78ZfXCeHNdY5YlL39psmn33ABgR",
+   "n": "Big_Board_Party_Game.zip"
+  },
+  {
+   "i": "1HFbu-M8tVTT2JEkDoLW-8mxVGunB878m",
+   "n": "Big_Board_Quick_Start.pdf"
+  }
+ ]
 }
